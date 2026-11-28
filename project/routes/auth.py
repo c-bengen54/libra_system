@@ -77,6 +77,8 @@ def register():
             user_type = "member"
         else:
             user_type = "admin"
+            
+        db_register_user(identity, username, first_name, last_name, email, password, user_type)
 
         session["user_id"] = identity
         session["username"] = username
@@ -85,7 +87,7 @@ def register():
         session["email"] = email
         session["user_type"] = user_type
 
-        db_register_user(identity, username, first_name, last_name, email, password, user_type)
+        
 
         db_log_event(identity, f"User registered with type: {user_type}", datetime.now(timezone.utc))
 
