@@ -9,7 +9,7 @@ load_dotenv(BASE_DIR / ".env")
 
 pool = ConnectionPool(
                       os.getenv("DATABASE_URL"), 
-                      min_size=0, 
+                      min_size=1, 
                       max_size=4, 
                       max_idle=60,
                       check=ConnectionPool.check_connection,
