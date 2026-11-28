@@ -48,5 +48,30 @@ def server_error(e):
 
     return render_template("errors/500.html"), 500
 
+@app.route("/dbdebug")
+def dbdebug():
+    import time, os, bcrypt
+    from flask import jsonify
+    from project.database.db import pool
+
+    def timed(label, fn):
+        t0 = time.time()
+        try:
+            fn()
+            return {label: f"ok {time.time()-t0:.2f}s"}
+        except Exception as e:
+            return {label: f"FAILED {time.time()-t0:.2f}s {type(e).__name__}: {e}"}
+
+    def query():
+        with pool.connection(timeout=5) as conn:
+            conn.execute("select 1")
+
+    out = {"pid": os.getpid(), "stats_before": pool.get_stats()}
+    out.update(timed("query_1", query))
+    out.update(timed("bcrypt", lambda: bcrypt.hashpw(b"x", bcrypt.gensalt())))
+    out.update(timed("query_2", query))
+    out["stats_after"] = pool.get_stats()
+    return jsonify(out)
+
 if __name__ == "__main__":
     app.run(debug=True)
