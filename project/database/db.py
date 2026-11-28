@@ -7,7 +7,22 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
-pool = ConnectionPool(os.getenv("DATABASE_URL"), min_size=1, max_size=4, check=ConnectionPool.check_connection,)
+pool = ConnectionPool(
+                      os.getenv("DATABASE_URL"), 
+                      min_size=0, 
+                      max_size=4, 
+                      max_idle=60,
+                      check=ConnectionPool.check_connection,
+                      timeout=10,
+                      kwargs={
+                          "connect_timeout": 10,
+                          "keepalives": 1,
+                          "keepalives_idle": 30,
+                          "keepalives_interval": 10,
+                          "keepalives_count": 3,
+                    },
+                      open=False
+                      )
 
 def _execute(query, params=None):
     with pool.connection() as conn:
