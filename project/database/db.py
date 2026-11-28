@@ -21,7 +21,7 @@ pool = ConnectionPool(
                           "keepalives_interval": 10,
                           "keepalives_count": 3,
                     },
-                      open=False
+                      open=True
                       )
 
 def _execute(query, params=None):
