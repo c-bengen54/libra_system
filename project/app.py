@@ -48,17 +48,5 @@ def server_error(e):
 
     return render_template("errors/500.html"), 500
 
-@app.route("/dbdebug")
-def dbdebug():
-    import time, os
-    from project.database.db import _fetch_one
-    t0 = time.time()
-    try:
-        _fetch_one("select 1")
-        result = f"ok {time.time()-t0:.2f}s"
-    except Exception as e:
-        result = f"FAILED {time.time()-t0:.2f}s {type(e).__name__}: {e}"
-    return {"pid": os.getpid(), "query": result}
-
 if __name__ == "__main__":
     app.run(debug=True)

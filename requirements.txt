@@ -1,5 +1,4 @@
 bcrypt
-psycopg_pool
 psycopg[binary]
 flask
 gunicorn
